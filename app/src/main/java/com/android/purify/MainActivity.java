@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
  for(int i=0;i<list.size();i++){ApplicationInfo a=list.get(i);labels[i]=a.loadLabel(pm)+" — "+a.packageName+(hasSplits(a)?" (split APKs)":"");}
  new AlertDialog.Builder(this).setTitle("Installed apps").setItems(labels,(dialog,index)->{
  installed=list.get(index);source=null;extract.setEnabled(true);export.setEnabled(!hasSplits(installed));
- status.setText(labels[index]+(hasSplits(installed)?"\\nExtract all APKs as ZIP. Purification of split apps is not supported.":"\\nExtract original or export modified unsigned APK."));
+ status.setText(labels[index]+(hasSplits(installed)?"\nExtract all APKs as ZIP. Purification of split apps is not supported.":"\nExtract original or export modified unsigned APK."));
  }).setNegativeButton("Cancel",null).show();
  }
  private static boolean hasSplits(ApplicationInfo a){return a.splitSourceDirs!=null&&a.splitSourceDirs.length>0;}
